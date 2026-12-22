@@ -41,7 +41,7 @@ screen, otherwise Safari erases a site's data after seven days without a visit.
 
 ## Source
 
-The 261 questions were written from the ANFR preparation manual, maritime, June 2025 edition
+The 262 questions were written from the ANFR preparation manual, maritime, June 2025 edition
 (V16), which remains the reference:
 <https://www.anfr.fr/fileadmin/mediatheque/documents/radiomaritime/manuel-crr-maritime-25_-_tableau_vhf.pdf>.
 This project is not affiliated with the ANFR. Official CRR page:
