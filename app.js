@@ -40,6 +40,10 @@ const QUESTIONS = DATA.lessons.flatMap((lesson) =>
   })),
 );
 
+// A browser may still serve a cached index.html that does not load the file of a recent test.
+const freeQuestions = (entries = []) =>
+  entries.map((q) => ({ part: q.part, text: q.q, answers: q.a, why: q.why, page: q.p }));
+
 // Free practice: these tests never touch what the path has recorded.
 const FREE_TESTS = {
   alphabet: {
@@ -48,8 +52,11 @@ const FREE_TESTS = {
   },
   messages: {
     title: "Messages complets",
-    // A browser may still serve a cached index.html that does not load messages.js.
-    questions: (window.CRR_MESSAGES ?? []).map((q) => ({ part: q.part, text: q.q, answers: q.a, why: q.why, page: q.p })),
+    questions: freeQuestions(window.CRR_MESSAGES),
+  },
+  asn: {
+    title: "Pièges ASN",
+    questions: freeQuestions(window.CRR_ASN),
   },
 };
 

@@ -21,6 +21,8 @@ The site is in French.
 - **Whole messages test** (bonus, outside the path): 21 questions where near-identical complete
   messages (MAYDAY, relay, PAN PAN, SÉCURITÉ…) or spelt names must be told apart, in French and
   English. Free practice too.
+- **DSC traps test** (bonus, outside the path): 20 situations on a DSC radio — which type of call,
+  which category, whose MMSI, what to do next. Free practice too.
 - **Radio cards** (bonus, outside the path): setting the VHF before speaking and a radio check,
   then the messages to say — MAYDAY, MAYDAY RELAY, PAN PAN, SÉCURITÉ, false-alert cancellation, ship and
   coast-station calls — in French and English, filled in with the visitor's own boat and position
@@ -56,6 +58,7 @@ This project is not affiliated with the ANFR. Official CRR page:
 | `questions.js` | Lessons and questions — in each entry, the first answer of `a` is the right one (shuffled on display) and `p` is the manual page |
 | `radio.js` | Radio cards — each line is a French / English pair, filled in with the visitor's boat |
 | `messages.js` | Questions of the whole messages test, same format as `questions.js` |
+| `asn.js` | Questions of the DSC traps test, same format as `questions.js` |
 | `style.css` | Styles, light and dark |
 
 No build step: the files are served as they are.

@@ -1,0 +1,34 @@
+// Situations on a DSC radio, for the free-practice test: which button, which category, whose MMSI.
+// Same entry format as questions.js: the first entry of `a` is the correct answer and `p` is the
+// manual page. MMSI are made up, except the CROSS Gris-Nez one given by the manual.
+window.CRR_ASN = [
+  // Who is called: the type of call.
+  { q: "L’écran affiche « SELECT TYPE OF CALL ». Vous voulez prévenir tous les navires proches d’une épave dangereuse. Vous sélectionnez :", a: ["ALL SHIPS", "INDIVIDUAL", "DISTRESS", "CANCEL"], why: "Le message s’adresse à tous : ALL SHIPS. L’épave menace les autres, vous n’êtes pas en détresse.", p: 26, part: 3 },
+  { q: "L’écran affiche « SELECT TYPE OF CALL ». Vous voulez signaler une bouée éteinte au CROSS Gris-Nez. Vous sélectionnez :", a: ["INDIVIDUAL", "ALL SHIPS", "DISTRESS", "CANCEL"], why: "Une seule station est appelée, le CROSS : INDIVIDUAL, puis son MMSI.", p: 26, part: 3 },
+  { q: "L’écran affiche « SELECT TYPE OF CALL ». Vous voulez convenir d’un mouillage avec le navire MARIE. Vous sélectionnez :", a: ["INDIVIDUAL", "ALL SHIPS", "DISTRESS", "CANCEL"], why: "Un seul navire est appelé : INDIVIDUAL, puis la catégorie ROUTINE et le MMSI de MARIE.", p: 35, part: 3 },
+  { q: "Incendie incontrôlable à bord. Quel est le moyen le plus rapide d’alerter ?", a: ["La touche rouge DISTRESS, appuyée au moins 5 secondes", "La touche rouge DISTRESS, appuyée brièvement", "Un appel INDIVIDUAL au CROSS, catégorie URGENCY", "Un appel ALL SHIPS, catégorie SAFETY"], why: "Il faut maintenir DISTRESS au moins 5 s : un appui bref n’envoie rien.", p: 26, part: 3 },
+
+  // What about: the category.
+  { q: "L’écran affiche « CATEGORY ». Votre hélice est bloquée, vous dérivez sans danger immédiat et demandez un remorquage. Vous choisissez :", a: ["URGENCY", "SAFETY", "DISTRESS", "ROUTINE"], why: "Besoin d’aide sans danger imminent : URGENCY, comme PAN PAN à la voix.", p: 34, part: 3 },
+  { q: "L’écran affiche « CATEGORY ». Un équipier malade a besoin d’un avis médical. Vous choisissez :", a: ["URGENCY", "SAFETY", "DISTRESS", "ROUTINE"], why: "La sécurité d’une personne relève de l’urgence. SAFETY concerne les dangers pour la navigation.", p: 34, part: 3 },
+  { q: "L’écran affiche « CATEGORY ». Vous signalez un tronc d’arbre à la dérive. Vous choisissez :", a: ["SAFETY", "URGENCY", "DISTRESS", "ROUTINE"], why: "Danger pour la navigation des autres : SAFETY, comme SÉCURITÉ à la voix.", p: 34, part: 3 },
+  { q: "L’écran affiche « CATEGORY ». Vous appelez un navire ami pour choisir un restaurant. Vous choisissez :", a: ["ROUTINE", "SAFETY", "URGENCY", "DISTRESS"], why: "Rien qui touche à la sécurité : ROUTINE.", p: 35, part: 3 },
+
+  // The nature of distress, in English.
+  { q: "Votre navire a heurté un autre navire et vous êtes en détresse. Quelle nature choisissez-vous au menu ?", a: ["COLLISION", "GROUNDING", "LISTING", "FLOODING"], why: "Collision = abordage. Grounding = échouement, Listing = gîte, Flooding = voie d’eau.", p: 28, part: 3 },
+  { q: "Votre navire est échoué sur des rochers et vous êtes en détresse. Quelle nature choisissez-vous au menu ?", a: ["GROUNDING", "SINKING", "COLLISION", "DISABLED AND ADRIFT"], why: "Grounding = échouement. Sinking = navire qui coule, Disabled and adrift = désemparé et à la dérive.", p: 28, part: 3 },
+  { q: "L’eau envahit votre navire, qui flotte encore. Quelle nature de détresse choisissez-vous au menu ?", a: ["FLOODING", "SINKING", "LISTING", "GROUNDING"], why: "Flooding = voie d’eau. Sinking se dit d’un navire qui coule.", p: 28, part: 3 },
+
+  // Whose MMSI: every number has 9 digits and the French code, only the start tells them apart.
+  { q: "Pour appeler une station côtière, quel MMSI saisissez-vous ?", a: ["00 227 5100", "0 227 51000", "227 005 100", "99 227 5100"], why: "Station côtière : 00, puis le code du pays. Un seul 0 désigne un groupe de navires, 99 une aide à la navigation.", p: 25, part: 3 },
+  { q: "Pour appeler un navire français, quel MMSI saisissez-vous ?", a: ["228 045 310", "00 228 4531", "98 228 4531", "111 228 453"], why: "Le MMSI d’un navire commence directement par le code du pays : 226, 227 ou 228 en métropole.", p: 25, part: 3 },
+  { q: "Quel MMSI désigne un groupe de navires ?", a: ["0 227 45120", "00 227 4512", "227 045 120", "98 227 4512"], why: "Groupe de navires : un seul 0. Avec deux 0, c’est une station côtière ; avec 98, une embarcation rattachée.", p: 25, part: 3 },
+  { q: "Votre VHF affiche un appel du 111 227 506. Qui appelle ?", a: ["Un aéronef de sauvetage", "Une station côtière", "Un navire français", "Une embarcation rattachée à un navire"], why: "111 : aéronef participant aux opérations de sauvetage.", p: 26, part: 3 },
+
+  // What happens next.
+  { q: "Après l’envoi d’une alerte de détresse ASN, votre VHF affiche un accusé de réception du 00 227 5100. Que faites-vous ?", a: ["Vous donnez votre message MAYDAY à la voix sur la 16", "Vous donnez votre message MAYDAY à la voix sur la 70", "Vous renvoyez l’alerte par la touche DISTRESS", "Vous attendez les secours : tout a été transmis"], why: "00 : une station côtière a reçu l’alerte. La suite se dit sur la 16 ; on ne parle jamais sur la 70.", p: 31, part: 3 },
+  { q: "Vous avez envoyé une annonce URGENCY à tous par ASN. Que faites-vous ensuite ?", a: ["Vous lancez l’appel et le message PAN PAN à la voix", "Rien : l’annonce contient déjà tout le message", "Vous lancez un appel MAYDAY à la voix", "Vous attendez que chaque navire accuse réception"], why: "L’ASN annonce, la voix explique. Les stations n’accusent pas réception d’une annonce adressée à tous.", p: 34, part: 3 },
+  { q: "Votre VHF ASN de plaisance (classe D) reçoit une alerte de détresse. Une station côtière en accuse réception. Que faites-vous ?", a: ["Vous écoutez la 16", "Vous accusez réception sur la 70", "Vous émettez aussitôt un MAYDAY RELAY", "Vous appuyez sur DISTRESS pour relayer"], why: "La côte a répondu : on écoute le message sur la 16. En classe D, on n’accuse jamais réception sur la 70.", p: 32, part: 3 },
+  { q: "Vous avez appuyé par erreur sur DISTRESS et l’alerte est partie. Vous l’annulez par ASN. Est-ce suffisant ?", a: ["Non, il faut aussi l’annuler à la voix sur la 16", "Oui, l’annulation par ASN suffit", "Non, il faut aussi l’annuler à la voix sur la 70", "Oui, à condition d’éteindre ensuite la VHF"], why: "L’annulation à la voix sur la 16 est obligatoire dans tous les cas, puis on reste quelques minutes à l’écoute.", p: 37, part: 3 },
+  { q: "Vous voulez vérifier que votre ASN fonctionne. Que faites-vous ?", a: ["Un appel INDIVIDUAL, catégorie ROUTINE, vers un autre navire", "Un appel ALL SHIPS, catégorie SAFETY", "Un appui de 5 secondes sur DISTRESS", "Un appel à la voix sur la 70"], why: "Test interne de l’appareil, ou appel de routine individuel. Jamais d’essai avec DISTRESS.", p: 36, part: 3 },
+];
