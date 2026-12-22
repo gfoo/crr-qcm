@@ -18,7 +18,7 @@ The site is in French.
   no going back, pass mark checked part by part.
 - **Alphabet test** (bonus, outside the path): the 26 letters of the phonetic alphabet in random
   order. Free practice: nothing is recorded, so progress and reviews stay as they are.
-- **Whole messages test** (bonus, outside the path): 20 questions where near-identical complete
+- **Whole messages test** (bonus, outside the path): 21 questions where near-identical complete
   messages (MAYDAY, relay, PAN PAN, SÉCURITÉ…) or spelt names must be told apart, in French and
   English. Free practice too.
 - **Radio cards** (bonus, outside the path): setting the VHF before speaking and a radio check,

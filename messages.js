@@ -131,6 +131,17 @@ window.CRR_MESSAGES = [
     p: 23, part: 2,
   },
   {
+    q: "MARSOUIN signale au CROSS Corsen un phare éteint. Comment commence son message ?",
+    a: [
+      "SÉCURITÉ (3 fois), CROSS Corsen (3 fois), Ici MARSOUIN (3 fois), Foxtrot, India, November, Oscar",
+      "PAN PAN (3 fois), CROSS Corsen (3 fois), Ici MARSOUIN (3 fois), Foxtrot, India, November, Oscar",
+      "CROSS Corsen (3 fois), Ici MARSOUIN (3 fois), Foxtrot, India, November, Oscar, SÉCURITÉ (3 fois)",
+      "SÉCURITÉ (3 fois), MARSOUIN (3 fois), Ici CROSS Corsen (3 fois), Foxtrot, India, November, Oscar",
+    ],
+    why: "Un phare éteint est un danger pour la navigation : SÉCURITÉ, toujours en premier. Le nom de la station appelée prend la place de « À tous ».",
+    p: 23, part: 2,
+  },
+  {
     q: "Le navire CORALINE a déclenché par erreur une alerte de détresse ASN. Que dit-il sur la voie 16 ?",
     a: [
       "À tous (3 fois), Ici CORALINE (3 fois), Foxtrot, Charlie, Lima, November, MMSI, Veuillez annuler mon alerte de détresse du 12 mai, 14 h 05 UTC",
