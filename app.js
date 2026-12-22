@@ -40,7 +40,18 @@ const QUESTIONS = DATA.lessons.flatMap((lesson) =>
   })),
 );
 
-const LETTER_QUESTIONS = QUESTIONS.filter((q) => q.text.startsWith("Comment épelle-t-on la lettre"));
+// Free practice: these tests never touch what the path has recorded.
+const FREE_TESTS = {
+  alphabet: {
+    title: "Alphabet phonétique",
+    questions: QUESTIONS.filter((q) => q.text.startsWith("Comment épelle-t-on la lettre")),
+  },
+  messages: {
+    title: "Messages complets",
+    // A browser may still serve a cached index.html that does not load messages.js.
+    questions: (window.CRR_MESSAGES ?? []).map((q) => ({ part: q.part, text: q.q, answers: q.a, why: q.why, page: q.p })),
+  },
+};
 
 const app = document.getElementById("app");
 
@@ -448,7 +459,10 @@ function renderHome() {
     todo.push(`<button class="${cls}" data-action="open-lesson" data-lesson="${lesson.id}">Continuer : étape ${nextIndex + 1} — ${escapeHtml(lesson.title)}</button>`);
   }
   todo.push(`<button class="btn" data-action="exam">Examen blanc : ${EXAM_SIZE} questions, ${EXAM_SECONDS} s chacune</button>`);
-  todo.push(`<button class="btn" data-action="alphabet">Alphabet phonétique : les ${LETTER_QUESTIONS.length} lettres, sans effet sur la progression</button>`);
+  for (const [id, test] of Object.entries(FREE_TESTS)) {
+    if (test.questions.length === 0) continue;
+    todo.push(`<button class="btn" data-action="free-test" data-test="${id}">${test.title} : ${test.questions.length} questions, entraînement libre</button>`);
+  }
   todo.push(`<button class="btn" data-action="radio">Fiches radio : les messages VHF en français et en anglais</button>`);
 
   const lessons = DATA.lessons.map((lesson, index) => {
@@ -521,7 +535,7 @@ function renderLesson() {
 
 function sessionTitle() {
   if (session.kind === "lesson") return DATA.lessons.find((l) => l.id === session.lessonId).title;
-  if (session.kind === "alphabet") return "Alphabet phonétique";
+  if (FREE_TESTS[session.kind]) return FREE_TESTS[session.kind].title;
   if (session.kind === "retry") return "Mes erreurs";
   return "Révision du jour";
 }
@@ -577,8 +591,7 @@ function answerTraining(choiceIndex) {
   session.selected = choiceIndex;
   session.answered = true;
   session.results.push({ item, selected: choiceIndex, correct });
-  // The alphabet test is free practice: a slip must not undo what the path has recorded.
-  if (session.kind !== "alphabet") {
+  if (!FREE_TESTS[session.kind]) {
     recordAnswer(item.q.id, correct);
     validateLessonIfReady(item.q.lessonId);
     saveProgress();
@@ -644,7 +657,7 @@ function renderSeriesEnd() {
     if (!progress.validated[session.lessonId]) {
       lines.push(`Il en faut ${Math.ceil(stats.total * VALIDATION_RATIO)} pour la valider.`);
     }
-  } else if (session.kind === "alphabet") {
+  } else if (FREE_TESTS[session.kind]) {
     lines.push("Entraînement libre : votre progression n’a pas changé.");
   } else {
     lines.push("Les questions ratées reviendront dès la prochaine révision ; les autres, dans quelques jours.");
@@ -662,7 +675,7 @@ function renderSeriesEnd() {
     actions.push(`<button class="btn${mistakes > 0 ? "" : " btn-primary"}" data-action="open-lesson" data-lesson="${upcoming.id}" ${mistakes > 0 ? "" : "autofocus"}>Étape suivante</button>`);
   }
   if (session.kind === "lesson") actions.push(`<button class="btn" data-action="start-lesson" data-lesson="${session.lessonId}">Nouvelle série</button>`);
-  if (session.kind === "alphabet") actions.push(`<button class="btn" data-action="alphabet">Recommencer les ${LETTER_QUESTIONS.length} lettres</button>`);
+  if (FREE_TESTS[session.kind]) actions.push(`<button class="btn" data-action="free-test" data-test="${session.kind}">Recommencer le test</button>`);
   actions.push(`<button class="btn btn-quiet" data-action="home" ${actions.length ? "" : "autofocus"}>Retour au parcours</button>`);
   const message = lines.join(" ");
 
@@ -946,13 +959,13 @@ const actions = {
     startSession("review", weakestFirst(dueQuestions()).slice(0, REVIEW_SIZE));
     go({ name: "question" });
   },
-  alphabet: () => {
-    startSession("alphabet", shuffle(LETTER_QUESTIONS));
+  "free-test": (el) => {
+    startSession(el.dataset.test, shuffle(FREE_TESTS[el.dataset.test].questions));
     go({ name: "question" });
   },
   retry: () => {
     const wrong = session.results.filter((r) => !r.correct).map((r) => r.item.q);
-    startSession(session.kind === "alphabet" ? "alphabet" : "retry", shuffle(wrong));
+    startSession(FREE_TESTS[session.kind] ? session.kind : "retry", shuffle(wrong));
     go({ name: "question" });
   },
   exam: () => {

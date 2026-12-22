@@ -18,6 +18,9 @@ The site is in French.
   no going back, pass mark checked part by part.
 - **Alphabet test** (bonus, outside the path): the 26 letters of the phonetic alphabet in random
   order. Free practice: nothing is recorded, so progress and reviews stay as they are.
+- **Whole messages test** (bonus, outside the path): 20 questions where near-identical complete
+  messages (MAYDAY, relay, PAN PAN, SÉCURITÉ…) or spelt names must be told apart, in French and
+  English. Free practice too.
 - **Radio cards** (bonus, outside the path): setting the VHF before speaking and a radio check,
   then the messages to say — MAYDAY, MAYDAY RELAY, PAN PAN, SÉCURITÉ, false-alert cancellation, ship and
   coast-station calls — in French and English, filled in with the visitor's own boat and position
@@ -52,6 +55,7 @@ This project is not affiliated with the ANFR. Official CRR page:
 | `app.js` | The trainer |
 | `questions.js` | Lessons and questions — in each entry, the first answer of `a` is the right one (shuffled on display) and `p` is the manual page |
 | `radio.js` | Radio cards — each line is a French / English pair, filled in with the visitor's boat |
+| `messages.js` | Questions of the whole messages test, same format as `questions.js` |
 | `style.css` | Styles, light and dark |
 
 No build step: the files are served as they are.
