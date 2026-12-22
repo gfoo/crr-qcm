@@ -266,7 +266,7 @@ window.CRR_DATA = {
       ],
       tip: "Lisez le début du MMSI : 00 → une côte, 99 → une bouée ou un phare, 111 → un aéronef, 2xx → un navire.",
       questions: [
-        { q: "Comment dit-on ASN (Appel Sélectif Numérique) en anglais ?", a: ["DSC", "AIS", "GPS", "SART"], why: "ASN = DSC, Digital Selective Calling.", p: 25 },
+        { q: "Comment dit-on ASN (Appel Sélectif Numérique) en anglais ?", a: ["DSC", "DCS", "SDC", "CDS"], why: "ASN = DSC, Digital Selective Calling.", p: 25 },
         { q: "Combien de chiffres compte un MMSI ?", a: ["9", "7", "10", "15"], why: "Le MMSI est un numéro unique à 9 chiffres.", p: 25 },
         { q: "Que représentent les trois premiers chiffres (MID) du MMSI d’un navire ?", a: ["Sa nationalité", "Sa longueur", "Son port d’attache", "Son année de construction"], why: "Le MID (Maritime Identification Digit) identifie la nationalité du navire ou de la station.", p: 25 },
         { q: "Quels MID correspondent aux navires de France métropolitaine ?", a: ["226, 227 et 228", "001, 002 et 003", "970, 972 et 974", "98, 99 et 111"], why: "Les MID 226, 227 et 228 correspondent aux navires rattachés à un quartier maritime de métropole.", p: 25 },
@@ -496,7 +496,7 @@ window.CRR_DATA = {
       tip: "Les zones s’éloignent avec la technologie : A1 = VHF (côte), A2 = MF (large), A3 = satellite, A4 = pôles.",
       questions: [
         { q: "Que signifie SMDSM ?", a: ["Système Mondial de Détresse et de Sécurité en Mer", "Service Maritime de Diffusion des Signaux Météo", "Système Mobile de Détection des Sinistres Maritimes", "Station Maritime de Détresse et de Surveillance Météo"], why: "En anglais : GMDSS, Global Maritime Distress and Safety System.", p: 14 },
-        { q: "Quel est le nom anglais du SMDSM ?", a: ["GMDSS", "SOLAS", "SART", "EPIRB"], why: "GMDSS = Global Maritime Distress and Safety System.", p: 14 },
+        { q: "Quel est le nom anglais du SMDSM ?", a: ["GMDSS", "GMSDS", "GSMDS", "MGDSS"], why: "GMDSS = Global Maritime Distress and Safety System.", p: 14 },
         { q: "Comment définit-on la zone A1 ?", a: ["Couverture d’au moins une station côtière VHF avec ASN", "Couverture d’une station côtière MF avec ASN", "Couverture des satellites Inmarsat", "Zone hors de toute couverture"], why: "A1 : sous couverture d’au moins une station côtière VHF avec alerte ASN permanente.", p: 14 },
         { q: "En métropole, jusqu’à quelle distance des côtes s’étend à peu près la zone A1 ?", a: ["20 à 30 milles", "150 à 300 milles", "2 à 3 milles", "400 milles"], why: "En France métropolitaine, la portée radio de la zone A1 est de 20 à 30 milles des côtes.", p: 14 },
         { q: "Comment définit-on la zone A2 ?", a: ["Couverture d’une station côtière MF avec ASN, hors zone A1", "Couverture d’une station côtière VHF avec ASN", "Couverture Inmarsat", "Zones polaires"], why: "A2 : station côtière MF avec ASN permanente, hors A1, portée de 150 à 300 milles.", p: 14 },
