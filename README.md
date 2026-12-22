@@ -16,6 +16,8 @@ The site is in French.
   one comes back after 1, 3, 7, then 15 days.
 - **Mock exam**: 24 questions drawn 6 / 8 / 10 across the three exam parts, 22 seconds each,
   no going back, pass mark checked part by part.
+- **Alphabet test** (bonus, outside the path): the 26 letters of the phonetic alphabet in random
+  order. Free practice: nothing is recorded, so progress and reviews stay as they are.
 - **Radio cards** (bonus, outside the path): setting the VHF before speaking and a radio check,
   then the messages to say — MAYDAY, MAYDAY RELAY, PAN PAN, SÉCURITÉ, false-alert cancellation, ship and
   coast-station calls — in French and English, filled in with the visitor's own boat and position
