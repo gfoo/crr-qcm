@@ -16,6 +16,8 @@ The site is in French.
   one comes back after 1, 3, 7, then 15 days.
 - **Mock exam**: 24 questions drawn 6 / 8 / 10 across the three exam parts, 22 seconds each,
   no going back, pass mark checked part by part.
+- **Random test** (bonus, outside the path): 10, 20, 40, 80 or all of the path's questions, drawn
+  at random whether known or not. Free practice: nothing is recorded.
 - **Alphabet test** (bonus, outside the path): the 26 letters of the phonetic alphabet in random
   order. Free practice: nothing is recorded, so progress and reviews stay as they are.
 - **Whole messages test** (bonus, outside the path): 21 questions where near-identical complete

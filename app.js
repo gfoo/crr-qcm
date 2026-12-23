@@ -46,6 +46,11 @@ const freeQuestions = (entries = []) =>
 
 // Free practice: these tests never touch what the path has recorded.
 const FREE_TESTS = {
+  random: {
+    title: "Test au hasard",
+    questions: QUESTIONS,
+    sizes: [10, 20, 40, 80],
+  },
   alphabet: {
     title: "Alphabet phonétique",
     questions: QUESTIONS.filter((q) => q.text.startsWith("Comment épelle-t-on la lettre")),
@@ -468,6 +473,12 @@ function renderHome() {
   todo.push(`<button class="btn" data-action="exam">Examen blanc : ${EXAM_SIZE} questions, ${EXAM_SECONDS} s chacune</button>`);
   for (const [id, test] of Object.entries(FREE_TESTS)) {
     if (test.questions.length === 0) continue;
+    if (test.sizes) {
+      const sizes = [...test.sizes, test.questions.length].map((size) =>
+        `<button class="pill" data-action="free-test" data-test="${id}" data-size="${size}">${size === test.questions.length ? `Toutes (${size})` : size}</button>`).join("");
+      todo.push(`<div role="group" aria-label="${test.title}"><p>${test.title}, entraînement libre : combien de questions ?</p><div class="pills">${sizes}</div></div>`);
+      continue;
+    }
     todo.push(`<button class="btn" data-action="free-test" data-test="${id}">${test.title} : ${test.questions.length} questions, entraînement libre</button>`);
   }
   todo.push(`<button class="btn" data-action="radio">Fiches radio : les messages VHF en français et en anglais</button>`);
@@ -682,7 +693,7 @@ function renderSeriesEnd() {
     actions.push(`<button class="btn${mistakes > 0 ? "" : " btn-primary"}" data-action="open-lesson" data-lesson="${upcoming.id}" ${mistakes > 0 ? "" : "autofocus"}>Étape suivante</button>`);
   }
   if (session.kind === "lesson") actions.push(`<button class="btn" data-action="start-lesson" data-lesson="${session.lessonId}">Nouvelle série</button>`);
-  if (FREE_TESTS[session.kind]) actions.push(`<button class="btn" data-action="free-test" data-test="${session.kind}">Recommencer le test</button>`);
+  if (FREE_TESTS[session.kind]) actions.push(`<button class="btn" data-action="free-test" data-test="${session.kind}" data-size="${session.size}">${FREE_TESTS[session.kind].sizes ? "Nouveau tirage" : "Recommencer le test"}</button>`);
   actions.push(`<button class="btn btn-quiet" data-action="home" ${actions.length ? "" : "autofocus"}>Retour au parcours</button>`);
   const message = lines.join(" ");
 
@@ -967,12 +978,14 @@ const actions = {
     go({ name: "question" });
   },
   "free-test": (el) => {
-    startSession(el.dataset.test, shuffle(FREE_TESTS[el.dataset.test].questions));
+    const { questions } = FREE_TESTS[el.dataset.test];
+    const size = Number(el.dataset.size ?? questions.length);
+    startSession(el.dataset.test, shuffle(questions).slice(0, size), { size });
     go({ name: "question" });
   },
   retry: () => {
     const wrong = session.results.filter((r) => !r.correct).map((r) => r.item.q);
-    startSession(FREE_TESTS[session.kind] ? session.kind : "retry", shuffle(wrong));
+    startSession(FREE_TESTS[session.kind] ? session.kind : "retry", shuffle(wrong), { size: session.size });
     go({ name: "question" });
   },
   exam: () => {
